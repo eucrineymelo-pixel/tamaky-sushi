@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital - Tamaky Sushi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Esconder barra de rolagem horizontal das categorias no mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-12">
+
+  <main class="max-w-md mx-auto px-4 pt-8 pb-6">
+    <!-- Cabeçalho -->
+    <header class="text-center mb-6">
+      <div class="w-24 h-24 mx-auto mb-3 rounded-full bg-white border-2 border-red-600 flex items-center justify-center overflow-hidden shadow-lg shadow-red-900/30">
+      <img src="img/logo.png" alt="Tamaky Sushi" class="w-full h-full object-cover scale-[1.38]">
+    </div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-white">Tamaky Sushi</h1>
+      <p class="text-sm text-zinc-400 mt-0.5">Culinária Japonesa • Delivery & Retirada</p>
+      <p class="text-xs text-zinc-500 mt-0.5">Manaus - AM</p>
+    </header>
+
+    <!-- Botões de Ação Rápida -->
+    <section class="space-y-2.5 mb-6">
+      <a id="btn-ifood" href="https://www.ifood.com.br/SUA-LOJA" target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] font-bold text-white transition shadow-lg shadow-red-900/30">
+        🛵 Pedir no iFood
+      </a>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a id="btn-99food" href="https://food.99app.com/SUA-LOJA" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-amber-500 active:scale-[0.98] font-semibold text-sm text-amber-400 transition">
+          🥢 99Food
+        </a>
+        <a id="btn-pdf" href="cardapio.pdf" target="_blank"
+           class="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-600 active:scale-[0.98] font-semibold text-sm text-zinc-200 transition">
+          📄 Ver em PDF
+        </a>
+      </div>
+    </section>
+
+    <!-- Campo de Busca -->
+    <div class="mb-4">
+      <input id="search-input" type="text" placeholder="Buscar combo, temaki, poke, hot..."
+             class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-600 transition" />
+    </div>
+
+    <!-- Abas de Categorias (fixas ao rolar) -->
+    <nav class="sticky top-0 z-20 bg-zinc-950/95 backdrop-blur py-2 -mx-4 px-4 mb-5 border-b border-zinc-900">
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar">
+        <!-- Gerado via JavaScript -->
+      </div>
+    </nav>
+
+    <!-- Lista de Pratos -->
+    <section id="menu-list" class="space-y-3.5">
+      <!-- Gerado via JavaScript -->
+    </section>
+
+    <!-- Estado vazio (busca sem resultado) -->
+    <div id="empty-state" class="hidden text-center py-12 text-zinc-500">
+      <p class="text-sm">Nenhum prato encontrado para sua busca.</p>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="mt-10 pt-6 border-t border-zinc-900 text-center text-xs text-zinc-500 space-y-1.5">
+      <p class="font-semibold text-zinc-300">Faça seu pedido</p>
+      <p>WhatsApp: <span class="text-zinc-400">(92) 9 9257-3750</span> • Instagram: <span class="text-zinc-400">@tamakysushi</span></p>
+      <p>Horário: Terça a Domingo, das 18h às 23h</p>
+      <p class="pt-3 text-[11px] text-zinc-600">Tamaky Sushi • Cardápio Digital</p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO RÁPIDA (Edite seus links e preços aqui)
+    // =========================================================================
+    const categories = [
+      "Todos",
+      "Combos Especiais",
+      "Temakis & Copo",
+      "Pokes",
+      "Hots & Entradas",
+      "Burgers & Dogs"
+    ];
+
+    // Coloque suas fotos na pasta "img/" ao lado deste index.html
+    // Exemplo: image: "img/combo-especial.jpg"
+    // Se deixar image: "", aparece um ícone elegante no lugar da foto.
+    const menuData = [
+      // --- COMBOS ESPECIAIS ---
+      {
+        category: "Combos Especiais",
+        name: "Combo Especial",
+        desc: "6 hot skin, 6 uramaki Filadélfia, 3 joy especial e 2 pina maki.",
+        price: "R$ 48,00",
+        image: "img/combo-especial.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo House",
+        desc: "1 temaki médio grelhado, 12 peças de hot camarão e 12 uramaki kani.",
+        price: "R$ 50,00",
+        image: "img/combo-house.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Solteiro",
+        desc: "1 temaki hot Filadélfia e 12 peças de hot camarão.",
+        price: "R$ 40,00",
+        image: "img/combo-solteiro.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Casal",
+        desc: "1 temaki Filadélfia e 1 temaki camarão empanado.",
+        price: "R$ 56,00",
+        image: "img/combo-casal.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Família",
+        desc: "1 temaki camarão, 1 temaki Filadélfia, 1 temaki kani, 1 temaki skin e 1 temaki salmão grelhado.",
+        price: "R$ 95,00",
+        image: "img/combo-familia.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo 01",
+        desc: "1 temaki médio grelhado, 12 peças de hot Filadélfia, 6 uramaki kani e 4 joy de salmão.",
+        price: "R$ 55,00",
+        image: "img/combo-01.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo 02",
+        desc: "2 temakis Filadélfia, 6 hossomaki Filadélfia, 6 joy de salmão e 6 pina maki.",
+        price: "R$ 65,00",
+        image: "img/combo-02.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo 03",
+        desc: "12 especiais de salmão maçaricado e 6 camarões empanados.",
+        price: "R$ 40,00",
+        image: "img/combo-03.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo do Chefe",
+        desc: "12 uramaki especial Filadélfia, 12 hot especial de salmão, 12 hot haru, 6 hossomaki Filadélfia e 6 joy de salmão.",
+        price: "R$ 80,00",
+        image: "img/combo-do-chefe.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Só Grelhado",
+        desc: "12 uramaki salmão grelhado, 12 especial de salmão grelhado, 12 hot salmão grelhado e 4 hot ball.",
+        price: "R$ 55,00",
+        image: "img/combo-so-grelhado.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Tamaky",
+        desc: "12 uramaki Filadélfia, 12 hossomaki camarão, 12 hot kani, 3 niguiris e 3 especiais de camarão.",
+        price: "R$ 70,00",
+        image: "img/combo-tamaky.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo da Casa (Opção 1)",
+        desc: "12 uramaki Filadélfia e 10 especiais de salmão ou camarão.",
+        price: "R$ 67,00",
+        image: "img/combo-da-casa-1.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo da Casa (Opção 2)",
+        desc: "12 hot kani, 12 peças de uramaki especial e 12 hossomaki camarão.",
+        price: "R$ 78,00",
+        image: "img/combo-da-casa-2.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Super",
+        desc: "6 uramaki skin, 6 uramaki salmão fly, 6 hossomaki Filadélfia, 6 uramaki camarão especial, 6 especial hot de salmão e 8 camarões empanados.",
+        price: "R$ 70,00",
+        image: "img/combo-super.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Maki",
+        desc: "1 temaki médio grelhado hot, 1 temaki Filadélfia hot e 12 peças de hot skin.",
+        price: "R$ 45,00",
+        image: "img/combo-maki.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Roll",
+        desc: "12 peças de hot kani, 12 peças de hot skin e 12 peças de hot camarão.",
+        price: "Consulte",
+        image: "img/combo-roll.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combinadinho",
+        desc: "2 temakis hot salmão grelhado e 12 peças de hot camarão.",
+        price: "R$ 40,00",
+        image: "img/combinadinho.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Só Hot",
+        desc: "12 peças de hot kani, 12 peças de hot camarão e 12 peças de hot Filadélfia.",
+        price: "R$ 56,00",
+        image: "img/combo-so-hot.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Só Hot Filadélfia",
+        desc: "36 peças de hot Filadélfia.",
+        price: "R$ 65,00",
+        image: "img/combo-so-hot-filadelfia.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Hot Salmão Grelhado",
+        desc: "36 peças de hot salmão grelhado + 1 Coca-Cola em lata.",
+        price: "R$ 48,00",
+        image: "img/combo-hot-grelhado.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Mix (60 peças)",
+        desc: "12 hot Filadélfia, 12 hot banana, 12 hot skin e 24 especiais.",
+        price: "R$ 43,00",
+        image: "img/combo-mix.jpg"
+      },
+      {
+        category: "Combos Especiais",
+        name: "Combo Variado",
+        desc: "12 hot Filadélfia, 12 hot skin, 12 hot banana, 24 especiais variados.",
+        price: "R$ 48,00",
+        image: "img/combo-variado.jpg"
+      },
+      // --- TEMAKIS & COPO ---
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Filadélfia",
+        desc: "Finalizado com cebolinha e gergelim.",
+        price: "R$ 42,00",
+        image: "img/temaki-filadelfia.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Filadélfia Cru",
+        desc: "Finalizado com cebolinha e gergelim.",
+        price: "R$ 40,00",
+        image: "img/temaki-filadelfia-cru.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Hot Filadélfia",
+        desc: "Temaki empanado e frito, crocante por fora e cremoso por dentro.",
+        price: "R$ 43,00",
+        image: "img/temaki-hot-filadelfia.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Camarão",
+        desc: "Opção cru ou hot.",
+        price: "R$ 40,00",
+        image: "img/temaki-camarao.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Camarão ao Alho e Óleo",
+        desc: "Camarão salteado no alho e óleo.",
+        price: "R$ 45,00",
+        image: "img/temaki-camarao-alho.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki Salmão Fly",
+        desc: "Recheio especial salmão fly.",
+        price: "R$ 45,00",
+        image: "img/temaki-salmao-fly.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki no Copo (Salmão)",
+        desc: "Cream cheese, arroz, salmão em cubos, cebolinha e gergelim.",
+        price: "R$ 32,00",
+        image: "img/temaki-copo-salmao.jpg"
+      },
+      {
+        category: "Temakis & Copo",
+        name: "Temaki no Copo (Salmão e Camarão)",
+        desc: "Salmão, camarão frito, arroz, cebolinha e gergelim.",
+        price: "r$ 34,00",
+        image: "img/temaki-copo-salmao-camarao.jpg"
+      },
+
+      // --- POKES ---
+      {
+        category: "Pokes",
+        name: "Poke 5 Sabores",
+        desc: "Salmão, Doritos, cebola roxa, cream cheese e pepino.",
+        price: "R$ 45,00",
+        image: "img/poke-5-sabores.jpg"
+      },
+      {
+        category: "Pokes",
+        name: "Poke Mix",
+        desc: "Salmão, camarão, pepino, couve crispy e manga.",
+        price: "R# 40,00",
+        image: "img/poke-mix.jpg"
+      },
+      {
+        category: "Pokes",
+        name: "Poke Clássico",
+        desc: "Cream cheese, couve crispy, cenoura frita e salmão em cubos.",
+        price: "R$ 42,00",
+        image: "img/poke-classico.jpg"
+      },
+
+      // --- HOTS & ENTRADAS ---
+      {
+        category: "Hots & Entradas",
+        name: "Hot Especial de Salmão",
+        desc: "Finalizado com cebolinha e gergelim.",
+        price: "R$ 32,00",
+        image: "img/hot-especial-salmao.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Hot Camarão (12 peças)",
+        desc: "Finalizado com cream cheese e gergelim.",
+        price: "R$ 30,00",
+        image: "img/hot-camarao.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Hot Kani (12 peças)",
+        desc: "12 peças crocantes de hot kani.",
+        price: "R$ 18,00",
+        image: "img/hot-kani.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Hot Filadélfia",
+        desc: "O clássico hot roll de salmão com cream cheese.",
+        price: "R$ 30,00",
+        image: "img/hot-filadelfia.jpg"
+      },
+       {
+        category: "Hots & Entradas",
+        name: "Uramaki Filadélfia Especial",
+        desc: "Salmão fresco com cream cheese.",
+        price: "R$ 34,00",
+        image: "img/uramaki-filadelfia-es.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Joy Especial (6 peças)",
+        desc: "Especial de camarão.",
+        price: "R$ 30,00",
+        image: "img/joy-especial.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Sashimi de Salmão (10 cortes)",
+        desc: "10 cortes frescos de salmão.",
+        price: "R$ 65,00",
+        image: "img/sashimi-salmao.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Camarão Empanado (10 peças)",
+        desc: "10 peças crocantes de camarão empanado.",
+        price: "R$ 30,00",
+        image: "img/camarao-empanado.jpg"
+      },
+      {
+        category: "Hots & Entradas",
+        name: "Bolinho de Salmão",
+        desc: "Finalizado com cebolinha e cream cheese.",
+        price: "R$ 25,00",
+        image: "img/bolinho-salmao.jpg"
+      },
+
+      // --- BURGERS & DOGS ---
+      {
+        category: "Burgers & Dogs",
+        name: "Burguer Filadélfia",
+        desc: "Sushi burger especial de salmão com cream cheese.",
+        price: "R$ 38,00",
+        image: "img/burguer-filadelfia.jpg"
+      },
+      {
+        category: "Burgers & Dogs",
+        name: "Burguer de Camarão",
+        desc: "Sushi burger crocante de camarão.",
+        price: "R$ 38,00",
+        image: "img/burguer-camarao.jpg"
+      },
+      {
+        category: "Burgers & Dogs",
+        name: "Dog Hot Filadélfia",
+        desc: "Sushi dog empanado de salmão com cream cheese.",
+        price: "R$ 38,00",
+        image: "img/dog-filadelfia-hot.jpg"
+      },
+      {
+        category: "Burgers & Dogs",
+        name: "Dog Hot Camarão Especial",
+        desc: "Sushi dog empanado especial de camarão.",
+        price: "R$ 37,00",
+        image: "img/dog-hot-camarao.jpg"
+      },
+      {
+        category: "Burgers & Dogs",
+        name: "Dog Hot Grelhado",
+        desc: "Sushi dog empanado de salmão grelhado.",
+        price: "R$ 32,00",
+        image: "img/dog-hot-grelhado.jpg"
+      },
+      {
+        category: "Burgers & Dogs",
+        name: "Hot Banana com Nutella",
+        desc: "Sobremesa crocante de banana com Nutella.",
+        price: "R$ 25,00",
+        image: "img/hot-banana-nutella.jpg"
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDERIZAÇÃO DA PÁGINA (Não precisa editar abaixo)
+    // =========================================================================
+    let activeCategory = "Todos";
+    const tabsContainer = document.getElementById("category-tabs");
+    const menuList = document.getElementById("menu-list");
+    const searchInput = document.getElementById("search-input");
+    const emptyState = document.getElementById("empty-state");
+
+    function renderTabs() {
+      tabsContainer.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+              isActive
+                ? "bg-red-600 text-white shadow-md shadow-red-900/30"
+                : "bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-zinc-200"
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = menuData.filter(item => {
+        const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+        const matchSearch =
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        menuList.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      menuList.innerHTML = filtered.map(item => `
+        <article class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex min-h-[112px]">
+          <div class="w-28 bg-zinc-800 shrink-0 relative flex items-center justify-center overflow-hidden">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}"
+                      class="w-full h-full object-cover"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`
+              : ""
+            }
+            <div class="${item.image ? "hidden" : "flex"} w-full h-full items-center justify-center text-3xl bg-zinc-800/80">
+              🍣
+            </div>
+          </div>
+          <div class="p-3.5 flex flex-col justify-between flex-1">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-red-400">${item.category}</span>
+              <h3 class="font-bold text-sm text-white leading-snug mt-0.5">${item.name}</h3>
+              <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-amber-400">${item.price}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderMenu);
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
